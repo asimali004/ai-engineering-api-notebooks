@@ -1,28 +1,90 @@
+<div align="center">
+
 # AI Engineering API Notebooks
 
-**13 version-pinned, practical notebooks for building and understanding AI applications.**
+**A hands-on path from typed Python contracts to reliable AI systems.**
 
-From Python data contracts and HTTP APIs to model clients, orchestration, evaluation and serving. Each workshop includes runnable local examples, explicitly marked fixtures or hardware gates where needed, and references to official documentation.
+| 13 notebooks | 1,922 cells | 927 code cells |
+| :---: | :---: | :---: |
+| **13/13 successful Kaggle CPU runs** | **156 reciprocal notebook links** | **No paid model calls in default lessons** |
+
+[Notebook catalog](#notebook-catalog) · [Learning map](#learning-map) · [Learning paths](#learning-paths) · [How to run](#how-to-use-the-notebooks) · [Evidence and scope](#evidence-and-scope-by-notebook)
+
+</div>
+
+## Why this series?
+
+Go beyond isolated API snippets. Build a working understanding of data validation, web services, model clients, retrieval, graph workflows, multi-agent orchestration, tools, inference serving, tracing and evaluation. All 13 version-pinned workshops have a companion Kaggle notebook with saved, successful CPU execution outputs. The clean GitHub notebooks contain the same instructional source and peer links.
 
 > **Scope matters.** These are original educational API workshops, not a claim that every public function, class, attribute, parameter combination or model architecture has been executed. Read each notebook's searchable inventory, test outputs, skipped-mode and residual categories. Local checks, mocked/HTTP-fixture behavior, inspected fields and gated examples are different evidence.
 
-## Recommended learning order
+## Learning map
+
+```mermaid
+flowchart TD
+    subgraph contracts["1 · Data contracts & HTTP"]
+      P["Pydantic"] --> F["FastAPI"]
+    end
+    subgraph access["2 · Model access"]
+      O["OpenAI Python SDK"] --> L["LiteLLM"]
+    end
+    subgraph agents["3 · Agent systems"]
+      LC["LangChain"] --> LG["LangGraph"]
+      LC --> C["CrewAI"]
+    end
+    subgraph local["4 · Open-model & serving foundations"]
+      T["Transformers"] --> OL["Ollama"]
+      T --> V["vLLM"]
+    end
+    subgraph tools["5 · Tool interoperability"]
+      M["MCP Python SDK"]
+    end
+    subgraph observe["6 · Evaluation & observability"]
+      LS["LangSmith"]
+      ML["MLflow"]
+    end
+    F --> O
+    L --> LC
+    LG --> M
+    C --> M
+    OL --> LC
+    M --> LS
+    V --> ML
+    LG --> LS
+    C --> ML
+```
+
+The map is a suggested study sequence, not an installation dependency graph. The open-model and observability tracks can also be studied independently.
+
+## Learning paths
+
+| Goal | Suggested sequence |
+| --- | --- |
+| **Build a tool-using agent** | [Pydantic](./pydantic-data-contracts-from-zero-to-advanced.ipynb) → [OpenAI SDK](./openai-python-sdk-practical-complete-guide.ipynb) → [LangChain](./langchain-practical-api-deep-dive.ipynb) → [LangGraph](./langgraph-from-basics-to-durable-agents.ipynb) → [MCP](./mcp-python-sdk-build-reliable-servers.ipynb) |
+| **Orchestrate multiple agents** | [LiteLLM](./litellm-routing-apis-and-evaluation.ipynb) → [CrewAI](./crewai-agents-crews-flows-and-tools.ipynb) → [LangGraph](./langgraph-from-basics-to-durable-agents.ipynb) → [LangSmith](./langsmith-practical-api-deep-dive.ipynb) |
+| **Understand open-model inference** | [Transformers](./transformers-a-practical-api-deep-dive.ipynb) → [Ollama Python SDK](./ollama-python-local-ai-engineering.ipynb) → [vLLM](./vllm-from-inference-to-production.ipynb) |
+| **Deploy, evaluate and monitor** | [FastAPI](./fastapi-from-routing-to-production-patterns.ipynb) → [LiteLLM](./litellm-routing-apis-and-evaluation.ipynb) → [LangSmith](./langsmith-practical-api-deep-dive.ipynb) → [MLflow](./mlflow-tracking-registry-and-genai.ipynb) |
+
+## Notebook catalog
+
+Recommended learning order and version pins. **Kaggle** opens the validated notebook with its outputs; **GitHub** opens the clean, runnable source.
+
 
 | # | Kaggle notebook | Main package pin | GitHub | What you'll learn |
 | ---: | --- | --- | --- | --- |
-| 1 | [Pydantic: Data Contracts from Zero to Advanced](https://www.kaggle.com/code/syedasimalishah/pydantic-data-contracts-from-zero-to-advanced) | `pydantic==2.13.4` | [Clean](./pydantic-data-contracts-from-zero-to-advanced.ipynb) | Typed data, validation, serialization |
-| 2 | [FastAPI: From Routing to Production Patterns](https://www.kaggle.com/code/syedasimalishah/fastapi-from-routing-to-production-patterns) | `fastapi==0.141.1` | [Clean](./fastapi-from-routing-to-production-patterns.ipynb) | HTTP application boundaries |
-| 3 | [OpenAI Python SDK \| Practical Complete Guide](https://www.kaggle.com/code/syedasimalishah/openai-python-sdk-practical-complete-guide) | `openai==3.76.1` | [Clean](./openai-python-sdk-practical-complete-guide.ipynb) | Structured model requests and tool calls |
-| 4 | [LiteLLM \| Routing, APIs and Evaluation](https://www.kaggle.com/code/syedasimalishah/litellm-routing-apis-and-evaluation) | `litellm==1.116.0` | [Clean](./litellm-routing-apis-and-evaluation.ipynb) | Provider routing and request normalization |
-| 5 | [Transformers \| A Practical API Deep Dive](https://www.kaggle.com/code/syedasimalishah/transformers-a-practical-api-deep-dive) | `transformers==5.27.1` | [Clean](./transformers-a-practical-api-deep-dive.ipynb) | Tokenization, tiny CPU models, training, generation |
-| 6 | [Ollama Python \| Local AI Engineering](https://www.kaggle.com/code/syedasimalishah/ollama-python-local-ai-engineering) | `ollama==0.6.5` | [Clean](./ollama-python-local-ai-engineering.ipynb) | Local runtime client contracts |
-| 7 | [LangChain \| Practical API Deep Dive](https://www.kaggle.com/code/syedasimalishah/langchain-practical-api-deep-dive) | `langchain==1.7.1` | [Clean](./langchain-practical-api-deep-dive.ipynb) | Retrieval and runnable composition |
-| 8 | [LangGraph: From Basics to Durable Agents](https://www.kaggle.com/code/syedasimalishah/langgraph-from-basics-to-durable-agents) | `langgraph==1.3.6` | [Clean](./langgraph-from-basics-to-durable-agents.ipynb) | Stateful graph agents and durable workflows |
-| 9 | [CrewAI: Agents, Crews, Flows and Tools](https://www.kaggle.com/code/syedasimalishah/crewai-agents-crews-flows-and-tools) | `crewai==1.15.56` | [Clean](./crewai-agents-crews-flows-and-tools.ipynb) | Agents, tasks, crews, and Flows |
-| 10 | [MCP Python SDK \| Build Reliable Servers](https://www.kaggle.com/code/syedasimalishah/mcp-python-sdk-build-reliable-servers) | `mcp==2.4.1` | [Clean](./mcp-python-sdk-build-reliable-servers.ipynb) | Tool/resource and context interoperability |
-| 11 | [LangSmith \| Practical API Deep Dive](https://www.kaggle.com/code/syedasimalishah/langsmith-practical-api-deep-dive) | `langsmith==0.18.4` | [Clean](./langsmith-practical-api-deep-dive.ipynb) | Tracing, evaluation, dataset/run contracts |
-| 12 | [MLflow \| Tracking, Registry and GenAI](https://www.kaggle.com/code/syedasimalishah/mlflow-tracking-registry-and-genai) | `mlflow==3.19.0` | [Clean](./mlflow-tracking-registry-and-genai.ipynb) | Experiment tracking and model lifecycle |
-| 13 | [vLLM \| From Inference to Production](https://www.kaggle.com/code/syedasimalishah/vllm-from-inference-to-production) | `vllm==0.36.0` | [Clean](./vllm-from-inference-to-production.ipynb) | Inference serving concepts and contracts |
+| 1 | [Pydantic: Data Contracts from Zero to Advanced](https://www.kaggle.com/code/syedasimalishah/pydantic-data-contracts-from-zero-to-advanced) | `pydantic==2.13.4` | [Open notebook](./pydantic-data-contracts-from-zero-to-advanced.ipynb) | Typed data, validation, serialization |
+| 2 | [FastAPI: From Routing to Production Patterns](https://www.kaggle.com/code/syedasimalishah/fastapi-from-routing-to-production-patterns) | `fastapi==0.141.1` | [Open notebook](./fastapi-from-routing-to-production-patterns.ipynb) | HTTP application boundaries |
+| 3 | [OpenAI Python SDK \| Practical Complete Guide](https://www.kaggle.com/code/syedasimalishah/openai-python-sdk-practical-complete-guide) | `openai==3.76.1` | [Open notebook](./openai-python-sdk-practical-complete-guide.ipynb) | Structured model requests and tool calls |
+| 4 | [LiteLLM \| Routing, APIs and Evaluation](https://www.kaggle.com/code/syedasimalishah/litellm-routing-apis-and-evaluation) | `litellm==1.116.0` | [Open notebook](./litellm-routing-apis-and-evaluation.ipynb) | Provider routing and request normalization |
+| 5 | [Transformers \| A Practical API Deep Dive](https://www.kaggle.com/code/syedasimalishah/transformers-a-practical-api-deep-dive) | `transformers==5.27.1` | [Open notebook](./transformers-a-practical-api-deep-dive.ipynb) | Tokenization, tiny CPU models, training, generation |
+| 6 | [Ollama Python \| Local AI Engineering](https://www.kaggle.com/code/syedasimalishah/ollama-python-local-ai-engineering) | `ollama==0.6.5` | [Open notebook](./ollama-python-local-ai-engineering.ipynb) | Local runtime client contracts |
+| 7 | [LangChain \| Practical API Deep Dive](https://www.kaggle.com/code/syedasimalishah/langchain-practical-api-deep-dive) | `langchain==1.7.1` | [Open notebook](./langchain-practical-api-deep-dive.ipynb) | Retrieval and runnable composition |
+| 8 | [LangGraph: From Basics to Durable Agents](https://www.kaggle.com/code/syedasimalishah/langgraph-from-basics-to-durable-agents) | `langgraph==1.3.6` | [Open notebook](./langgraph-from-basics-to-durable-agents.ipynb) | Stateful graph agents and durable workflows |
+| 9 | [CrewAI: Agents, Crews, Flows and Tools](https://www.kaggle.com/code/syedasimalishah/crewai-agents-crews-flows-and-tools) | `crewai==1.15.56` | [Open notebook](./crewai-agents-crews-flows-and-tools.ipynb) | Agents, tasks, crews, and Flows |
+| 10 | [MCP Python SDK \| Build Reliable Servers](https://www.kaggle.com/code/syedasimalishah/mcp-python-sdk-build-reliable-servers) | `mcp==2.4.1` | [Open notebook](./mcp-python-sdk-build-reliable-servers.ipynb) | Tool/resource and context interoperability |
+| 11 | [LangSmith \| Practical API Deep Dive](https://www.kaggle.com/code/syedasimalishah/langsmith-practical-api-deep-dive) | `langsmith==0.18.4` | [Open notebook](./langsmith-practical-api-deep-dive.ipynb) | Tracing, evaluation, dataset/run contracts |
+| 12 | [MLflow \| Tracking, Registry and GenAI](https://www.kaggle.com/code/syedasimalishah/mlflow-tracking-registry-and-genai) | `mlflow==3.19.0` | [Open notebook](./mlflow-tracking-registry-and-genai.ipynb) | Experiment tracking and model lifecycle |
+| 13 | [vLLM \| From Inference to Production](https://www.kaggle.com/code/syedasimalishah/vllm-from-inference-to-production) | `vllm==0.36.0` | [Open notebook](./vllm-from-inference-to-production.ipynb) | Inference serving concepts and contracts |
 
 ## How to use the notebooks
 
