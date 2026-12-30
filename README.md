@@ -8,7 +8,7 @@
 | :---: | :---: | :---: |
 | **13/13 successful Kaggle CPU runs** | **156 reciprocal notebook links** | **No paid model calls in default lessons** |
 
-[Interactive API tree maps](https://asimali004.github.io/ai-engineering-api-notebooks/) · [Notebook catalog](#notebook-catalog) · [Learning map](#learning-map) · [Learning paths](#learning-paths) · [How to run](#how-to-use-the-notebooks) · [Evidence and scope](#evidence-and-scope-by-notebook)
+[Interactive API tree maps](https://asimali004.github.io/ai-engineering-api-notebooks/) · [Standalone projects](#13-standalone-project-repositories) · [Notebook catalog](#notebook-catalog) · [Learning map](#learning-map) · [Learning paths](#learning-paths) · [How to run](#how-to-use-the-notebooks) · [Evidence and scope](#evidence-and-scope-by-notebook)
 
 </div>
 
@@ -31,6 +31,28 @@ Each library has its own independent, searchable, expandable interactive map wit
 | [OpenAI SDK](https://asimali004.github.io/ai-engineering-api-notebooks/openai.html) | [CrewAI](https://asimali004.github.io/ai-engineering-api-notebooks/crewai.html) | [vLLM](https://asimali004.github.io/ai-engineering-api-notebooks/vllm.html) |
 | [LiteLLM](https://asimali004.github.io/ai-engineering-api-notebooks/litellm.html) | [MCP](https://asimali004.github.io/ai-engineering-api-notebooks/mcp.html) | [LangSmith](https://asimali004.github.io/ai-engineering-api-notebooks/langsmith.html) |
 |  |  | [MLflow](https://asimali004.github.io/ai-engineering-api-notebooks/mlflow.html) |
+
+## 13 standalone project repositories
+
+Each public repository includes a version-pinned notebook, standalone interactive API tree, native expandable GitHub README, practical Python project, tests and pinned dependencies. All projects use free local computation or explicitly labeled deterministic fixtures. Test results do not establish exhaustive API coverage, live provider quality, or production security.
+
+| Library | Practical project repository | What you’ll build | Verified local tests |
+| --- | --- | --- | ---: |
+| LangGraph | [Incident Triage & Recommendation Ledger](https://github.com/asimali004/langgraph-api-lab) | Join two evidence sources, route risk and replay a human-reviewed incident graph without duplicate recommendations. | 8/8 |
+| CrewAI | [Evidence Review Crew](https://github.com/asimali004/crewai-api-lab) | Coordinate three evidence-review roles with local tools and independently reject inaccurate reports. | 6/6 |
+| LangChain | [ReleaseGuard](https://github.com/asimali004/langchain-api-lab) | Retrieve current release evidence, enforce typed citations and abstain when a question is unsupported. | 11/11 |
+| LangSmith | [Escalation Observatory](https://github.com/asimali004/langsmith-api-lab) | Compare escalation policies on a synthetic corpus using strict SDK fixtures, evaluators and local traces. | 7/7 |
+| FastAPI | [ContractGate](https://github.com/asimali004/fastapi-api-lab) | Validate CSV and JSON inventory uploads, score accepted rows and return redacted validation errors. | 15/15 |
+| Pydantic | [ProcureLedger](https://github.com/asimali004/pydantic-api-lab) | Migrate legacy procurement events and replay a strict idempotent state machine with rejection recovery. | 18/18 |
+| OpenAI Python SDK | [ClaimCheck](https://github.com/asimali004/openai-python-sdk-lab) | Check fictional invoice decisions against actual typed SDK tool calls and independently verified evidence. | 13/13 |
+| MCP Python SDK | [DataShelf](https://github.com/asimali004/mcp-python-sdk-lab) | Discover local tools, resources and prompts; approve only a clean snapshot with host-bound reviewer capability. | 12/12 |
+| Transformers | [Incident-priority classification with tiny native BERT](https://github.com/asimali004/transformers-api-lab) | Train and reload a tiny native BERT classifier; expose errors under synthetic template shift. | 6/6 |
+| LiteLLM | [BudgetBridge](https://github.com/asimali004/litellm-api-lab) | Reserve a fictional budget before dispatch, test bounded fallback and avoid duplicate charges. | 5/5 |
+| MLflow | [CohortGate](https://github.com/asimali004/mlflow-api-lab) | Choose a model on validation data and promote a real local registry alias only after a fixed holdout gate. | 4/4 |
+| Ollama Python | [Local Evidence Desk](https://github.com/asimali004/ollama-python-lab) | Test citation-grounded SDK responses and streaming against local HTTP fixtures, abstaining without evidence. | 10/10 |
+| vLLM | [Token-budget admission and scheduling simulator](https://github.com/asimali004/vllm-api-lab) | Simulate token-budget admission and priority aging; verify actual native CPU configuration/output contracts without inference. | 6/6 |
+
+**Validation:** 121 local project tests passed across the 13 standalone projects. All 13 public repositories and 78 uploaded files were independently verified against their validated packages. The corresponding notebooks and study trees are available elsewhere in this hub. See each repository for fixture boundaries, setup, reproducible results and optional runtime gates.
 
 ## Learning map
 
