@@ -1,0 +1,80 @@
+# AI Engineering API Notebooks
+
+**13 version-pinned, practical notebooks for building and understanding AI applications.**
+
+From Python data contracts and HTTP APIs to model clients, orchestration, evaluation and serving. Each workshop includes runnable local examples, explicitly marked fixtures or hardware gates where needed, and references to official documentation.
+
+> **Scope matters.** These are original educational API workshops, not a claim that every public function, class, attribute, parameter combination or model architecture has been executed. Read each notebook's searchable inventory, test outputs, skipped-mode and residual categories. Local checks, mocked/HTTP-fixture behavior, inspected fields and gated examples are different evidence.
+
+## Recommended learning order
+
+| # | Kaggle notebook | Main package pin | GitHub | What you'll learn |
+| ---: | --- | --- | --- | --- |
+| 1 | [Pydantic: Data Contracts from Zero to Advanced](https://www.kaggle.com/code/syedasimalishah/pydantic-data-contracts-from-zero-to-advanced) | `pydantic==2.13.4` | [Clean](./pydantic-data-contracts-from-zero-to-advanced.ipynb) | Typed data, validation, serialization |
+| 2 | [FastAPI: From Routing to Production Patterns](https://www.kaggle.com/code/syedasimalishah/fastapi-from-routing-to-production-patterns) | `fastapi==0.141.1` | [Clean](./fastapi-from-routing-to-production-patterns.ipynb) | HTTP application boundaries |
+| 3 | [OpenAI Python SDK \| Practical Complete Guide](https://www.kaggle.com/code/syedasimalishah/openai-python-sdk-practical-complete-guide) | `openai==3.76.1` | [Clean](./openai-python-sdk-practical-complete-guide.ipynb) | Structured model requests and tool calls |
+| 4 | [LiteLLM \| Routing, APIs and Evaluation](https://www.kaggle.com/code/syedasimalishah/litellm-routing-apis-and-evaluation) | `litellm==1.116.0` | [Clean](./litellm-routing-apis-and-evaluation.ipynb) | Provider routing and request normalization |
+| 5 | [Transformers \| A Practical API Deep Dive](https://www.kaggle.com/code/syedasimalishah/transformers-a-practical-api-deep-dive) | `transformers==5.27.1` | [Clean](./transformers-a-practical-api-deep-dive.ipynb) | Tokenization, tiny CPU models, training, generation |
+| 6 | [Ollama Python \| Local AI Engineering](https://www.kaggle.com/code/syedasimalishah/ollama-python-local-ai-engineering) | `ollama==0.6.5` | [Clean](./ollama-python-local-ai-engineering.ipynb) | Local runtime client contracts |
+| 7 | [LangChain \| Practical API Deep Dive](https://www.kaggle.com/code/syedasimalishah/langchain-practical-api-deep-dive) | `langchain==1.7.1` | [Clean](./langchain-practical-api-deep-dive.ipynb) | Retrieval and runnable composition |
+| 8 | [LangGraph: From Basics to Durable Agents](https://www.kaggle.com/code/syedasimalishah/langgraph-from-basics-to-durable-agents) | `langgraph==1.3.6` | [Clean](./langgraph-from-basics-to-durable-agents.ipynb) | Stateful graph agents and durable workflows |
+| 9 | [CrewAI: Agents, Crews, Flows and Tools](https://www.kaggle.com/code/syedasimalishah/crewai-agents-crews-flows-and-tools) | `crewai==1.15.56` | [Clean](./crewai-agents-crews-flows-and-tools.ipynb) | Agents, tasks, crews, and Flows |
+| 10 | [MCP Python SDK \| Build Reliable Servers](https://www.kaggle.com/code/syedasimalishah/mcp-python-sdk-build-reliable-servers) | `mcp==2.4.1` | [Clean](./mcp-python-sdk-build-reliable-servers.ipynb) | Tool/resource and context interoperability |
+| 11 | [LangSmith \| Practical API Deep Dive](https://www.kaggle.com/code/syedasimalishah/langsmith-practical-api-deep-dive) | `langsmith==0.18.4` | [Clean](./langsmith-practical-api-deep-dive.ipynb) | Tracing, evaluation, dataset/run contracts |
+| 12 | [MLflow \| Tracking, Registry and GenAI](https://www.kaggle.com/code/syedasimalishah/mlflow-tracking-registry-and-genai) | `mlflow==3.19.0` | [Clean](./mlflow-tracking-registry-and-genai.ipynb) | Experiment tracking and model lifecycle |
+| 13 | [vLLM \| From Inference to Production](https://www.kaggle.com/code/syedasimalishah/vllm-from-inference-to-production) | `vllm==0.36.0` | [Clean](./vllm-from-inference-to-production.ipynb) | Inference serving concepts and contracts |
+
+## How to use the notebooks
+
+1. Open each notebook directly on Kaggle using the verified links above, or download the corresponding clean notebook from GitHub.
+2. On Kaggle, use CPU / Accelerator **None** and a fresh Python session. Locally, create an isolated virtual environment for each notebook so package versions do not conflict. Python 3.12 was used by many reference runs; check the notebook setup for its actual requirements.
+3. Run setup first. Missing pinned dependencies may require allowed Internet access to free public package registries. Some notebooks require explicit opt-in before installation. The table identifies main package pins only; the setup cell specifies companion versions.
+4. Run cells in order. Default lessons do not require paid services, provider secrets, external model calls or live deployment. Read the assertions, output, skipped-mode messages and residual coverage; a recorded reference run is not a cross-platform guarantee.
+5. Keep optional native serving, accelerator, distributed, external API and authenticated provider features disabled unless you intentionally configure compatible resources and understand any cost, resource or credential implications.
+
+The Transformers notebook reuses compatible PyTorch and does not automatically replace large Torch wheels; its CPU examples use tiny random-weight models and synthetic inputs, not pretrained quality benchmarks. vLLM defaults to fixtures if a compatible pinned native package is unavailable; optional CPU installation has platform, ABI and storage checks and may involve large package downloads. The actual engine attempt was blocked by IPC permissions. Ollama's Python client is not the separately installed local runtime.
+
+## Evidence and scope by notebook
+
+Counts below describe the files and any explicitly supplied validation metrics, not complete API coverage.
+
+| Library | Notebook size | Validation evidence supplied | Interpretation / remaining limits |
+| --- | ---: | --- | --- |
+| Pydantic | 233 cells / 100 code | 708 checks; Verified local QA; Kaggle CPU versions validated independently | Local validation examples; optional integrations are separately scoped. 756 directly demonstrated and 698 shape/trace fixtures; 13 exact direct-reference gaps documented. |
+| FastAPI | 122 cells / 60 code | 548 checks; Verified local QA; Kaggle CPU versions validated independently | Local test-client API contracts; live server deployment is separate. Actual in-process ASGI, validation, authentication and response fixtures; inherited/runtime-only APIs separately labeled. |
+| OpenAI Python SDK | 248 cells / 125 code | 978 indexed rows | Real SDK against deterministic HTTP fixtures; no live provider calls or charges. 481 of 489 resource/client methods tested per sync and async mode, using strict HTTP fixtures; eight WebSocket methods gated per mode. |
+| LiteLLM | 146 cells / 72 code | 165 checks; Verified local QA; Kaggle CPU versions validated independently; 2824 indexed rows | Mock-supported or local examples; provider-specific live behavior is not asserted. 127 exercised local and fixture paths, 44 endpoint families reviewed; no real provider calls. |
+| Hugging Face Transformers | 153 cells / 72 code | 127 checks; Verified local QA; Kaggle CPU versions validated independently; 7279 indexed rows | Real CPU model/configuration tests use random weights or synthetic data. Architecture-, tokenizer-, processor-, distributed- and hardware-specific residuals remain in the inventory. 851 configuration round-trips and 133 tiny native model/head forwards; architecture-specific residual 5,792 not demonstrated. |
+| Ollama Python SDK | 64 cells / 31 code | 213 indexed rows | Real SDK against HTTP fixtures; the separate Ollama runtime and weights are not assumed installed. All scoped entries tested or gated; actual SDK HTTP fixture, no real local model inference. |
+| LangChain | 141 cells / 70 code | 259 checks; Verified local QA; Kaggle CPU versions validated independently; 540 indexed rows | Local algorithms and fixtures; hosted integrations and uncovered symbols remain identified. Local agents, RAG, middleware and MCP; 256 official reference URLs demonstrated, remaining references documented. |
+| LangGraph | 148 cells / 73 code | 204 checks; Verified local QA; Kaggle CPU versions validated independently; 477 indexed rows | Local graph/runtime examples; optional external stores and model providers remain separately scoped. State graphs, durable runtime, stores and persistence; local API execution plus explicit backend gates. |
+| CrewAI | 150 cells / 74 code | 165 checks; Verified local QA; Kaggle CPU versions validated independently; 592 indexed rows | Actual orchestration with deterministic model/tool fixtures; no paid model calls. Local agents, crews, flows, tools, retries, persistence and human approval; model fixtures and explicit service gates. |
+| MCP Python SDK | 96 cells / 47 code | 453 indexed rows | Local protocol and SDK contracts; external transports/services require separate configuration. 416 executed and 37 gated public scope entries; local in-memory client/server and protocol contracts. |
+| LangSmith | 154 cells / 77 code | 319 checks; Verified local QA; Kaggle CPU versions validated independently; 187 indexed rows | Local HTTP fixtures and offline evaluation are not evidence of hosted LangSmith integration. Residual SDK scope is explicit. 187 direct method variants audited, 23 unexecuted; real local and strict HTTP fixtures, not hosted service. |
+| MLflow | 139 cells / 68 code | 146 checks; Verified local QA; Kaggle CPU versions validated independently; 1542 indexed rows | Local tracking, synthetic data, bounded experiments; external deployment/registries are not assumed. 235 executed local API paths; SQLite tracking, models/registry, evaluation and tracing; optional and remote systems gated. |
+| vLLM | 128 cells / 58 code | 49 checks; Kaggle fixture-only CPU; separate native local QA; 1290 indexed rows | Default fixtures need no large wheels. Compatible native objects run when available. Live engine test was blocked by IPC limits; GPU/worker/distributed operations remain gated, not tested. Kaggle default fixture-only; independent cloud native/config probes passed, live inference gated by IPC/hardware. |
+
+## Repository layout
+
+```text
+README.md
+pydantic-data-contracts-from-zero-to-advanced.ipynb
+fastapi-from-routing-to-production-patterns.ipynb
+openai-python-sdk-practical-complete-guide.ipynb
+litellm-routing-apis-and-evaluation.ipynb
+transformers-a-practical-api-deep-dive.ipynb
+ollama-python-local-ai-engineering.ipynb
+langchain-practical-api-deep-dive.ipynb
+langgraph-from-basics-to-durable-agents.ipynb
+crewai-agents-crews-flows-and-tools.ipynb
+mcp-python-sdk-build-reliable-servers.ipynb
+langsmith-practical-api-deep-dive.ipynb
+mlflow-tracking-registry-and-genai.ipynb
+vllm-from-inference-to-production.ipynb
+```
+
+Each clean notebook is intended for a fresh run. Where kept, the executed notebook preserves recorded reference outputs; it does not imply optional live services were exercised.
+
+## Sources and responsible reuse
+
+Official package documentation and versioned source references are cited within the individual notebooks and their API inventories. Third-party libraries, documentation, models and providers have their own terms and licenses. Check upstream sources before reuse. This README does not grant a license for third-party material or declare a repository-wide license.
