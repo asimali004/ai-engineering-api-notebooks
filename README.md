@@ -8,7 +8,7 @@
 | :---: | :---: | :---: |
 | **13/13 successful Kaggle CPU runs** | **156 reciprocal notebook links** | **No paid model calls in default lessons** |
 
-[Notebook catalog](#notebook-catalog) · [Learning map](#learning-map) · [Learning paths](#learning-paths) · [How to run](#how-to-use-the-notebooks) · [Evidence and scope](#evidence-and-scope-by-notebook)
+[Interactive API tree maps](https://asimali004.github.io/ai-engineering-api-notebooks/) · [Notebook catalog](#notebook-catalog) · [Learning map](#learning-map) · [Learning paths](#learning-paths) · [How to run](#how-to-use-the-notebooks) · [Evidence and scope](#evidence-and-scope-by-notebook)
 
 </div>
 
@@ -17,6 +17,20 @@
 Go beyond isolated API snippets. Build a working understanding of data validation, web services, model clients, retrieval, graph workflows, multi-agent orchestration, tools, inference serving, tracing and evaluation. All 13 version-pinned workshops have a companion Kaggle notebook with saved, successful CPU execution outputs. The clean GitHub notebooks contain the same instructional source and peer links.
 
 > **Scope matters.** These are original educational API workshops, not a claim that every public function, class, attribute, parameter combination or model architecture has been executed. Read each notebook's searchable inventory, test outputs, skipped-mode and residual categories. Local checks, mocked/HTTP-fixture behavior, inspected fields and gated examples are different evidence.
+
+## Interactive API tree maps
+
+**[Explore all 13 libraries in the interactive API Atlas](https://asimali004.github.io/ai-engineering-api-notebooks/)**
+
+Each library has its own independent, searchable, expandable interactive map with pinned version information, notebook section references, GitHub and Kaggle links. Choose one map below or explore the entire collection. These are navigational API curricula, not claims of exhaustive executed coverage.
+
+| Foundations & model access | Agents & tools | Models, evaluation & serving |
+| --- | --- | --- |
+| [Pydantic](https://asimali004.github.io/ai-engineering-api-notebooks/pydantic.html) | [LangChain](https://asimali004.github.io/ai-engineering-api-notebooks/langchain.html) | [Transformers](https://asimali004.github.io/ai-engineering-api-notebooks/transformers.html) |
+| [FastAPI](https://asimali004.github.io/ai-engineering-api-notebooks/fastapi.html) | [LangGraph](https://asimali004.github.io/ai-engineering-api-notebooks/langgraph.html) | [Ollama](https://asimali004.github.io/ai-engineering-api-notebooks/ollama.html) |
+| [OpenAI SDK](https://asimali004.github.io/ai-engineering-api-notebooks/openai.html) | [CrewAI](https://asimali004.github.io/ai-engineering-api-notebooks/crewai.html) | [vLLM](https://asimali004.github.io/ai-engineering-api-notebooks/vllm.html) |
+| [LiteLLM](https://asimali004.github.io/ai-engineering-api-notebooks/litellm.html) | [MCP](https://asimali004.github.io/ai-engineering-api-notebooks/mcp.html) | [LangSmith](https://asimali004.github.io/ai-engineering-api-notebooks/langsmith.html) |
+|  |  | [MLflow](https://asimali004.github.io/ai-engineering-api-notebooks/mlflow.html) |
 
 ## Learning map
 
@@ -120,6 +134,7 @@ Counts below describe the files and any explicitly supplied validation metrics, 
 
 ```text
 README.md
+docs/                         # Interactive API Atlas and 13 standalone HTML trees
 pydantic-data-contracts-from-zero-to-advanced.ipynb
 fastapi-from-routing-to-production-patterns.ipynb
 openai-python-sdk-practical-complete-guide.ipynb
